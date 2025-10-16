@@ -32,17 +32,13 @@ export default function Card({ venueName, imgSrc, rating, onRatingChange }: Card
             data-testid={ratingId}
             value={rating}
             onChange={(e, newValue) => {
-              // let the Rating handle the pointer and update itself, but stop propagation
               e.stopPropagation();
-              // guard the optional callback
               onRatingChange?.(newValue);
             }}
             onClick={(e) => {
-              // stop the event from bubbling to the Link wrapper so clicking stars doesn't navigate
               e.stopPropagation();
             }}
             onPointerDown={(e) => {
-              // stop propagation on pointer down but don't prevent the default pointer handling
               e.stopPropagation();
             }}
           />

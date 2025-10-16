@@ -13,7 +13,6 @@ const BookingList: React.FC = () => {
   );
 
   const handleCancelBooking = (booking: BookingItem) => {
-    // Add a confirmation dialog for better user experience
     if (
       window.confirm(
         `Are you sure you want to cancel the booking for ${booking.venue} on ${booking.bookDate}?`

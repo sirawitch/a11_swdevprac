@@ -15,7 +15,6 @@ export default async function getUserProfile(token: string) {
       const j = await response.json();
       if (j && j.message) msg = j.message;
     } catch (e) {
-      // ignore
     }
     throw new Error(msg);
   }

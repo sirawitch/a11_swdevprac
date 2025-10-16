@@ -1,4 +1,3 @@
-// InteractiveCard.tsx
 "use client";
 
 import React, { ReactNode, useState } from "react";
@@ -8,10 +7,8 @@ interface InteractiveCardProps {
 }
 
 export default function InteractiveCard({ children }: InteractiveCardProps) {
-  // สร้าง state เพื่อติดตามสถานะการวางเมาส์
   const [isHovered, setIsHovered] = useState(false);
 
-  // ใช้ตัวดำเนินการ + เพื่อต่อ String ของคลาส CSS แบบไดนามิก
   return (
     <div
       className={

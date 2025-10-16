@@ -9,7 +9,6 @@ type Props = {
 export default async function VenueCatalog({ venuesJson }: Props) {
   const venuesResult = await venuesJson;
 
-  // map each data entry to VenueItem (already typed) and render a Card for each
   const items = venuesResult.data as VenueItem[];
 
   return (

@@ -1,19 +1,19 @@
-"use client"; // ต้องมี directive นี้
+"use client";
 
 import React, { useState } from "react";
 import TextField from "@mui/material/TextField";
 import Select, { SelectChangeEvent } from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
-import DateReserve from "@/components/DateReserve"; // สมมติว่า DateReserve อยู่ใน components
+import DateReserve from "@/components/DateReserve"; 
 import { useDispatch } from "react-redux";
-import { addBooking } from "@/redux/features/bookSlice"; // ปรับ path ตามจริง
-import { BookingItem } from "@/redux/features/bookSlice"; // นำเข้า BookingItem type
+import { addBooking } from "@/redux/features/bookSlice"; 
+import { BookingItem } from "@/redux/features/bookSlice"; 
 
 export default function BookingForm() {
   const [nameLastname, setNameLastname] = useState("");
   const [tel, setTel] = useState("");
   const [venue, setVenue] = useState("");
-  const [bookDate, setBookDate] = useState(""); // State สำหรับวันที่จอง
+  const [bookDate, setBookDate] = useState(""); 
 
   const dispatch = useDispatch();
 
@@ -85,10 +85,7 @@ export default function BookingForm() {
         <MenuItem value="Spark">Spark Space</MenuItem>
         <MenuItem value="GrandTable">The Grand Table</MenuItem>
       </Select>
-
-      {/* ⚠️ คุณต้องปรับ DateReserve ให้รับ prop onChange และเรียก handleDateChange */}
       <DateReserve onDateChange={handleDateChange} />
-
       <button
         name="Book Venue"
         className="block rounded-md bg-sky-600 hover:bg-indigo-600 px-3 py-2 text-white shadow-sm"
